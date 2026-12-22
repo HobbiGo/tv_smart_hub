@@ -8,8 +8,10 @@ function secret() { return process.env.ADMIN_SESSION_SECRET || ''; }
 function signature(value: string) { return createHmac('sha256', secret()).update(value).digest('hex'); }
 export function validAdminPassword(value: string) {
   const expected = process.env.ADMIN_PASSWORD || '';
-  if (!expected || !value || value.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(value), Buffer.from(expected));
+  if (!expected || !value) return false;
+  const candidate = Buffer.from(value); const reference = Buffer.from(expected);
+  if (candidate.length !== reference.length) return false;
+  return timingSafeEqual(candidate, reference);
 }
 export async function createAdminSession() {
   if (!secret() || secret().length < 32) throw new Error('ADMIN_SESSION_SECRET harus minimal 32 karakter.');
@@ -36,5 +38,5 @@ export async function supabaseRequest(path: string, init: RequestInit = {}) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY.');
-  return fetch(url.replace(/\\/$/, '') + '/rest/v1/' + path, { ...init, headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', ...(init.headers || {}) }, cache: 'no-store' });
+  return fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/' + path, { ...init, headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', ...(init.headers || {}) }, cache: 'no-store' });
 }
