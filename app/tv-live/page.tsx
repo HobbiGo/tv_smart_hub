@@ -54,7 +54,7 @@ const channels: Channel[] = [
   { name: "Play RSI", country: "Switzerland", region: "Europe", language: "Italian", category: "Public TV", url: "https://www.rsi.ch/play/tv", note: "Portal resmi RSI untuk siaran langsung dan tayangan ulang." },
   { name: "Play RTR", country: "Switzerland", region: "Europe", language: "Romansh", category: "Public TV", url: "https://www.rtr.ch/play/tv", note: "Portal resmi RTR; pilihan live dan program mengikuti jadwal penyiar." },
   { name: "Play Suisse", country: "Switzerland", region: "Europe", language: "German / French / Italian", category: "Film & Series", url: "https://www.playsuisse.ch/", note: "Platform gratis SRG untuk film, serial, dan dokumenter Swiss; bukan kanal live 24 jam." },
-  { name: "TVNZ+", country: "New Zealand", region: "Asia", language: "English", category: "Live TV & On Demand", url: "https://www.tvnz.co.nz/", note: "Layanan resmi TVNZ dengan menu Channels, termasuk TVNZ 1, TVNZ 2, DUKE dan kanal FAST; ketersediaan dapat dibatasi wilayah." },
+  { name: "TVNZ+", country: "New Zealand", region: "Oceania", language: "English", category: "Live TV & On Demand", url: "https://www.tvnz.co.nz/", note: "Layanan resmi TVNZ dengan menu Channels, termasuk TVNZ 1, TVNZ 2, DUKE dan kanal FAST; ketersediaan dapat dibatasi wilayah." },
   { name: "Māori+", country: "New Zealand", region: "Asia", language: "Māori / English", category: "Public TV & Culture", url: "https://www.maoriplus.co.nz/", note: "Platform resmi Māori Television untuk siaran dan program sesuai ketersediaan." },
   { name: "ThreeNow", country: "New Zealand", region: "Asia", language: "English", category: "TV & On Demand", url: "https://www.threenow.co.nz/", note: "Platform resmi Three; pilihan live dan on-demand mengikuti wilayah dan hak siar." },
   { name: "RTMKlik TV1", country: "Malaysia", region: "Asia", language: "Malay", category: "Public TV", url: "https://rtmklik.rtm.gov.my/", note: "Platform resmi RTM; pilih TV1 pada menu Live TV." },
@@ -81,7 +81,7 @@ const channels: Channel[] = [
 export default function LiveTVPage() {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("All");
-  const regions = ["All", "Asia", "Americas", "Europe"];
+  const regions = ["All", "Asia", "Oceania", "Americas", "Europe"];
   const visible = useMemo(() => channels.filter((c) =>
     (region === "All" || c.region === region) &&
     (c.name + " " + c.country + " " + c.language + " " + c.category).toLowerCase().includes(query.toLowerCase())
