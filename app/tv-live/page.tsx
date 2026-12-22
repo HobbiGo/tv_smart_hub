@@ -9,7 +9,8 @@ type Channel = {
   country: string;
   language: string;
   category: string;
-  channelId: string;
+  channelId?: string;
+  playerUrl?: string;
   officialUrl: string;
   note: string;
 };
@@ -23,6 +24,168 @@ const channels: Channel[] = [
     channelId: "UCgrNz-aDmcr2uuto8_DL2jg",
     officialUrl: "https://www.youtube.com/@cgtn/live",
     note: "Kanal internasional resmi China Media Group. Siaran langsung publik terdeteksi di kanal resmi."
+  },
+  {
+    name: "CCTV-1 综合",
+    country: "China",
+    language: "Mandarin",
+    category: "Umum & hiburan",
+    playerUrl: "https://tv.cctv.com/live/cctv1/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv1/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-2 财经",
+    country: "China",
+    language: "Mandarin",
+    category: "Bisnis & ekonomi",
+    playerUrl: "https://tv.cctv.com/live/cctv2/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv2/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-3 综艺",
+    country: "China",
+    language: "Mandarin",
+    category: "Variety & hiburan",
+    playerUrl: "https://tv.cctv.com/live/cctv3/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv3/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-4 中文国际（亚洲）",
+    country: "China",
+    language: "Mandarin",
+    category: "Berita & program Mandarin internasional",
+    playerUrl: "https://tv.cctv.com/live/cctv4/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv4/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-5 体育",
+    country: "China",
+    language: "Mandarin",
+    category: "Olahraga",
+    playerUrl: "https://tv.cctv.com/live/cctv5/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv5/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-5+ 体育赛事",
+    country: "China",
+    language: "Mandarin",
+    category: "Pertandingan olahraga",
+    playerUrl: "https://tv.cctv.com/live/cctv5plus/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv5plus/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-6 电影",
+    country: "China",
+    language: "Mandarin",
+    category: "Film",
+    playerUrl: "https://tv.cctv.com/live/cctv6/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv6/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-7 国防军事",
+    country: "China",
+    language: "Mandarin",
+    category: "Dokumenter & pertahanan",
+    playerUrl: "https://tv.cctv.com/live/cctv7/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv7/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-8 电视剧",
+    country: "China",
+    language: "Mandarin",
+    category: "Serial drama",
+    playerUrl: "https://tv.cctv.com/live/cctv8/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv8/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-9 纪录",
+    country: "China",
+    language: "Mandarin",
+    category: "Dokumenter",
+    playerUrl: "https://tv.cctv.com/live/cctv9/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv9/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-10 科教",
+    country: "China",
+    language: "Mandarin",
+    category: "Sains & edukasi",
+    playerUrl: "https://tv.cctv.com/live/cctv10/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv10/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-11 戏曲",
+    country: "China",
+    language: "Mandarin",
+    category: "Opera & seni tradisional",
+    playerUrl: "https://tv.cctv.com/live/cctv11/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv11/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-12 社会与法",
+    country: "China",
+    language: "Mandarin",
+    category: "Sosial & hukum",
+    playerUrl: "https://tv.cctv.com/live/cctv12/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv12/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-13 新闻",
+    country: "China",
+    language: "Mandarin",
+    category: "Berita 24 jam",
+    playerUrl: "https://tv.cctv.com/live/cctv13/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv13/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-14 少儿",
+    country: "China",
+    language: "Mandarin",
+    category: "Program anak",
+    playerUrl: "https://tv.cctv.com/live/cctv14/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv14/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-15 音乐",
+    country: "China",
+    language: "Mandarin",
+    category: "Musik",
+    playerUrl: "https://tv.cctv.com/live/cctv15/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv15/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-16 奥林匹克",
+    country: "China",
+    language: "Mandarin",
+    category: "Olimpiade & olahraga",
+    playerUrl: "https://tv.cctv.com/live/cctv16/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv16/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+  },
+  {
+    name: "CCTV-17 农业农村",
+    country: "China",
+    language: "Mandarin",
+    category: "Pertanian & pedesaan",
+    playerUrl: "https://tv.cctv.com/live/cctv17/index.shtml",
+    officialUrl: "https://tv.cctv.com/live/cctv17/index.shtml",
+    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
   {
     name: "TVBS News Live",
@@ -126,14 +289,14 @@ export default function LiveTVPage() {
           <div className="live-player-frame">
             <iframe
               key={selected.channelId}
-              src={`https://www.youtube-nocookie.com/embed/live_stream?channel=${selected.channelId}&autoplay=1&playsinline=1&rel=0`}
+              src={selected.playerUrl ?? `https://www.youtube-nocookie.com/embed/live_stream?channel=${selected.channelId}&autoplay=1&playsinline=1&rel=0`}
               title={selected.name}
               allow="autoplay; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
-          <p className="live-player-help">Tekan ikon fullscreen pada video untuk memenuhi layar. Jika penyiar menonaktifkan embed atau membatasi wilayah, buka siaran resmi melalui ikon di kanan atas.</p>
+          <p className="live-player-help">Tekan ikon fullscreen pada video untuk memenuhi layar. Jika player resmi tidak dapat ditampilkan di dalam aplikasi atau membatasi wilayah, buka siaran resmi melalui ikon di kanan atas.</p>
         </div>
       )}
     </main>
