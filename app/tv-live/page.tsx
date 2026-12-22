@@ -32,7 +32,7 @@ export default function LiveTVPage() {
     <main className="live-page">
       <header className="live-header">
         <Link href="/" className="live-back"><ArrowLeft size={17}/> Beranda</Link>
-        <a className="logo" href="/"><span>▶</span> SMART TV <b>HUB</b></a>
+        <Link className="logo" href="/"><span>▶</span> SMART TV <b>HUB</b></Link>
         <span className="live-label"><Radio size={15}/> WORLD LIVE TV</span>
       </header>
       <section className="live-intro">
