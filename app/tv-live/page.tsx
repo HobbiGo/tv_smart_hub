@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Radio, Search, ShieldCheck } from "lucide-react";
 
-type Channel = { name: string; country: string; region: string; language: string; category: string; url: string; note: string };
+type Channel = { name: string; country: string; region: string; language: string; category: string; url: string; note: string; access?: string };
 
 const chinaCctv = [
   ["CCTV-1 综合", "Umum", "https://tv.cctv.com/live/cctv1/"],
@@ -48,6 +48,16 @@ const channels: Channel[] = [
   { name: "CTS 華視", country: "Taiwan", region: "Asia", language: "Mandarin", category: "Free-to-air TV", url: "https://www.cts.com.tw/", note: "Portal resmi Chinese Television System; periksa layanan live resmi dan hak siar." },
   { name: "TVRI Nasional", country: "Indonesia", region: "Asia", language: "Indonesia", category: "TV Nasional", url: "https://tvri.go.id/", note: "Portal resmi LPP TVRI; cek ketersediaan siaran live." },
   { name: "TVRI World", country: "Indonesia", region: "Asia", language: "English / Indonesia", category: "Public TV", url: "https://klik.tvri.go.id/detailchannel/TVRI_CH_02", note: "Halaman siaran resmi TVRI." },
+  { name: "mewatch · Live TV & Drama", country: "Singapore", region: "Asia", language: "English / Mandarin / Malay / Tamil", category: "Live Drama & Movie · On Demand", url: "https://www.mewatch.sg/", note: "Platform resmi Mediacorp: Channel 5, Channel 8, Channel U, Suria, Vasantham, CNA, drama dan film on-demand. Konten gratis dan premium bercampur; katalog mengikuti wilayah.", access: "Gratis + premium" },
+  { name: "Channel 8 Singapore", country: "Singapore", region: "Asia", language: "Mandarin", category: "Live Drama", url: "https://www.mewatch.sg/", note: "Siaran Channel 8 melalui platform resmi mewatch; drama tersedia live dan on-demand sesuai jadwal dan hak siar.", access: "Live gratis* · sebagian VOD premium" },
+  { name: "iQIYI International", country: "China", region: "Asia", language: "Mandarin / multilingual subtitles", category: "Drama & Movie · On Demand", url: "https://www.iq.com/", note: "Platform resmi untuk drama China, film, variety, dan serial Asia. Sebagian judul gratis, sebagian memerlukan VIP; subtitle bergantung judul.", access: "Gratis + VIP" },
+  { name: "WeTV", country: "China", region: "Asia", language: "Mandarin / multilingual subtitles", category: "Drama & Movie · On Demand", url: "https://wetv.vip/", note: "Platform resmi Tencent Video untuk drama China dan konten Asia; sebagian judul gratis dan sebagian VIP. Ketersediaan subtitle mengikuti judul.", access: "Gratis + VIP" },
+  { name: "YOUKU International", country: "China", region: "Asia", language: "Mandarin / multilingual subtitles", category: "Drama & Movie · On Demand", url: "https://www.youku.tv/", note: "Platform resmi YOUKU untuk serial dan film China; katalog, subtitle, dan akses berbeda menurut wilayah.", access: "Gratis + premium · wilayah tertentu" },
+  { name: "CCTV-6 电影 · Movie Channel", country: "China", region: "Asia", language: "Mandarin", category: "Live Movie", url: "https://tv.cctv.com/live/cctv6/", note: "Kanal film CCTV. Siaran live resmi; sebagian program dapat dibatasi hak siar atau wilayah.", access: "Live · batas wilayah" },
+  { name: "CCTV-8 电视剧 · Drama Channel", country: "China", region: "Asia", language: "Mandarin", category: "Live Drama", url: "https://tv.cctv.com/live/cctv8/", note: "Kanal drama CCTV. Jadwal serial berubah mengikuti program penyiar; ketersediaan live dapat dibatasi wilayah.", access: "Live · batas wilayah" },
+  { name: "myTV SUPER", country: "Hong Kong", region: "Asia", language: "Cantonese / Mandarin", category: "Live Drama & Movie · On Demand", url: "https://www.mytvsuper.com/", note: "Platform resmi TVB dengan kanal live, drama TVB, film, serial Asia, dan tayangan ulang. Layanan resmi menyatakan wilayah layanan Hong Kong atau Makau sesuai paket.", access: "Terbatas Hong Kong / Makau" },
+  { name: "TVB Official", country: "Hong Kong", region: "Asia", language: "Cantonese / Mandarin", category: "Drama & Movie · Official", url: "https://www.tvb.com/", note: "Portal resmi TVB untuk program dan informasi tayangan. Akses video penuh bergantung platform, wilayah, dan hak siar.", access: "Bervariasi · cek wilayah" },
+  { name: "RTHK TV 31", country: "Hong Kong", region: "Asia", language: "Cantonese / Chinese", category: "Live Public TV & Culture", url: "https://www.rthk.hk/tv", note: "Televisi publik RTHK dengan program budaya, berita, dokumenter dan siaran sesuai jadwal.", access: "Gratis · ketersediaan wilayah" },
   { name: "CNA", country: "Singapore", region: "Asia", language: "English", category: "News", url: "https://www.channelnewsasia.com/watch", note: "Portal siaran resmi Mediacorp." },
   { name: "Play SRF", country: "Switzerland", region: "Europe", language: "German", category: "Public TV", url: "https://www.srf.ch/play/tv", note: "Portal resmi SRF untuk siaran langsung dan tayangan ulang; sebagian konten dapat dibatasi wilayah." },
   { name: "Play RTS", country: "Switzerland", region: "Europe", language: "French", category: "Public TV", url: "https://www.rts.ch/play/tv", note: "Portal resmi RTS untuk siaran langsung dan tayangan ulang." },
@@ -97,7 +107,7 @@ export default function LiveTVPage() {
       <section className="live-intro">
         <span className="eyebrow">TV NASIONAL & BERITA INTERNASIONAL</span>
         <h1>World <em>Live TV</em></h1>
-        <p>Jelajahi kanal nasional, berita, dan televisi publik dari berbagai negara. Tombol membuka halaman resmi penyiar; belum semua kanal mendukung pemutaran langsung di dalam aplikasi.</p>
+        <p>Jelajahi TV live, drama, dan film dari berbagai negara. Pilih kategori Live untuk siaran langsung atau On Demand untuk film dan serial. Tombol membuka layanan resmi penyiar; belum semua konten dapat diputar langsung di dalam aplikasi.</p>
         <label className="live-search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari channel, negara, atau bahasa..." /></label>
         <div className="live-filters">{regions.map((r) => <button key={r} className={region === r ? "selected" : ""} onClick={() => setRegion(r)}>{r === "All" ? "Semua wilayah" : r}</button>)}</div>
       </section>
@@ -107,7 +117,7 @@ export default function LiveTVPage() {
             <div className="live-card-top"><span className="live-dot"/> SUMBER RESMI <span className="live-country">{c.country}</span></div>
             <div className="live-card-icon"><Radio size={25}/></div>
             <h2>{c.name}</h2>
-            <p className="live-meta">{c.category} · {c.language}</p>
+            <p className="live-meta">{c.category} · {c.language}</p>{c.access && <span className="live-access">{c.access}</span>}
             <p className="live-note">{c.note}</p>
             <a className="live-watch" href={c.url} target="_blank" rel="noopener noreferrer">Buka siaran resmi <ExternalLink size={15}/></a>
           </article>
