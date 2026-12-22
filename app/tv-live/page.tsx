@@ -16,6 +16,15 @@ type Channel = {
 
 const channels: Channel[] = [
   {
+    name: "CGTN Live 24/7",
+    country: "China",
+    language: "English",
+    category: "Berita Internasional China",
+    channelId: "UCgrNz-aDmcr2uuto8_DL2jg",
+    officialUrl: "https://www.youtube.com/@cgtn/live",
+    note: "Siaran langsung resmi CGTN. Gratis ditonton melalui YouTube tanpa berlangganan; ketersediaan live mengikuti jadwal penyiar."
+  },
+  {
     name: "DW News Live",
     country: "Jerman",
     language: "English",
