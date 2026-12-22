@@ -11,7 +11,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const denied = await requireAdmin(); if (denied) return denied;
   const body = await request.json().catch(()=>null); if (!body || !String(body.title||'').trim()) return NextResponse.json({error:'Judul wajib diisi.'},{status:400});
-  const playback = String(body.playback_url||''); if (playback && (!playback.startsWith('https://') || playback.length > 2048)) return NextResponse.json({error:'URL pemutaran harus HTTPS.'},{status:400}); if (body.is_published && (!playback || !String(body.rights_reference||'').trim())) return NextResponse.json({error:'Konten publik wajib memiliki URL tayangan dan referensi izin distribusi.'},{status:400}); if (body.is_published && (!playback || !String(body.rights_reference||'').trim())) return NextResponse.json({error:'Konten publik wajib memiliki URL tayangan dan referensi izin distribusi.'},{status:400});
+  const playback = String(body.playback_url||''); if (playback && (!playback.startsWith('https://') || playback.length > 2048)) return NextResponse.json({error:'URL pemutaran harus HTTPS.'},{status:400}); if (body.is_published && (!playback || !String(body.rights_reference||'').trim())) return NextResponse.json({error:'Konten publik wajib memiliki URL tayangan dan referensi izin distribusi.'},{status:400});
   try { const r=await supabaseRequest('media_items',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(clean({...body,title:String(body.title).trim()}))}); const data=await r.json().catch(()=>null); return NextResponse.json(data,{status:r.ok?201:502}); }
   catch(e) { return NextResponse.json({error:e instanceof Error?e.message:'Server error'},{status:503}); }
 }
