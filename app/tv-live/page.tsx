@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Maximize, Radio, Search, ShieldCheck, X, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Radio, Search, ShieldCheck, X } from "lucide-react";
 
 type Channel = {
   name: string;
@@ -19,46 +19,64 @@ const channels: Channel[] = [
     name: "CGTN Live 24/7",
     country: "China",
     language: "English",
-    category: "Berita Internasional China",
+    category: "Berita China & Dunia",
     channelId: "UCgrNz-aDmcr2uuto8_DL2jg",
     officialUrl: "https://www.youtube.com/@cgtn/live",
-    note: "Siaran langsung resmi CGTN. Gratis ditonton melalui YouTube tanpa berlangganan; ketersediaan live mengikuti jadwal penyiar."
+    note: "Kanal internasional resmi China Media Group. Siaran langsung publik terdeteksi di kanal resmi."
+  },
+  {
+    name: "TVBS News Live",
+    country: "Taiwan",
+    language: "Mandarin",
+    category: "Berita 24 Jam",
+    channelId: "UC5nwNW4KdC0SzrhF9BXEYOQ",
+    officialUrl: "https://www.youtube.com/@TVBSNEWS01/live",
+    note: "Siaran berita 24 jam dari kanal resmi TVBS Taiwan."
+  },
+  {
+    name: "PTS 公視 Live",
+    country: "Taiwan",
+    language: "Mandarin",
+    category: "Televisi Publik",
+    channelId: "UCXgIO9jJVsX5_2ideISkfvA",
+    officialUrl: "https://www.youtube.com/channel/UCXgIO9jJVsX5_2ideISkfvA/live",
+    note: "Kanal live resmi Public Television Service Taiwan. Jadwal live dapat berubah."
+  },
+  {
+    name: "CNA Live 24/7",
+    country: "Singapore",
+    language: "English",
+    category: "Berita Asia",
+    channelId: "UC83jt4dlz1Gjl58fzQrrKZg",
+    officialUrl: "https://www.youtube.com/@channelnewsasia/live",
+    note: "Siaran berita 24 jam dari kanal resmi Mediacorp CNA."
+  },
+  {
+    name: "NHK WORLD-JAPAN Live",
+    country: "Japan",
+    language: "English",
+    category: "Televisi Publik Internasional",
+    channelId: "UCSPEjw8F2nQDtmUKPFNF7_A",
+    officialUrl: "https://www.youtube.com/@NHKWORLDJAPAN/live",
+    note: "Berita langsung dan program internasional dari penyiar publik Jepang."
   },
   {
     name: "DW News Live",
-    country: "Jerman",
+    country: "Germany",
     language: "English",
     category: "Berita Internasional",
     channelId: "UCknLrEdhRCp1aegoMqRaCZg",
     officialUrl: "https://www.youtube.com/@dwnews/live",
-    note: "Siaran berita langsung dari kanal YouTube resmi DW News."
+    note: "Siaran berita langsung dari penyiar internasional Jerman."
   },
   {
-    name: "Al Jazeera English",
+    name: "Al Jazeera English Live",
     country: "Qatar",
     language: "English",
     category: "Berita Internasional",
     channelId: "UCNye-wNBqNL5ZzHSJj3l8Bg",
     officialUrl: "https://www.youtube.com/@aljazeeraenglish/live",
-    note: "Siaran langsung dari kanal resmi Al Jazeera English."
-  },
-  {
-    name: "ABC News Live",
-    country: "Amerika Serikat",
-    language: "English",
-    category: "Berita 24 Jam",
-    channelId: "UCBi2mrWuNuyYy4gbM6fU18Q",
-    officialUrl: "https://www.youtube.com/@ABCNews/live",
-    note: "Liputan berita dan peristiwa langsung dari kanal resmi ABC News."
-  },
-  {
-    name: "NHK WORLD-JAPAN",
-    country: "Jepang",
-    language: "English",
-    category: "TV Publik Internasional",
-    channelId: "UCSPEjw8F2nQDtmUKPFNF7_A",
-    officialUrl: "https://www.youtube.com/@NHKWORLDJAPAN/live",
-    note: "Berita langsung dari penyiar publik internasional Jepang."
+    note: "Siaran langsung resmi Al Jazeera English."
   }
 ];
 
@@ -77,11 +95,11 @@ export default function LiveTVPage() {
         <span className="live-label"><Radio size={15}/> LIVE GRATIS</span>
       </header>
       <section className="live-intro">
-        <span className="eyebrow">PILIHAN SIARAN LANGSUNG GRATIS</span>
+        <span className="eyebrow">SIARAN PUBLIK RESMI · TANPA AKUN</span>
         <h1>World <em>Live TV</em></h1>
-        <p>Daftar awal ini hanya menampilkan kanal resmi yang menyediakan siaran publik gratis tanpa kewajiban membuat akun atau berlangganan. Pilih channel untuk memutar langsung di layar SMART TV HUB.</p>
+        <p>Channel yang ditampilkan di sini dipilih karena memiliki siaran langsung publik pada kanal resmi. Klik satu channel untuk menonton langsung di pemutar SMART TV HUB, tanpa membuat akun SMART TV HUB atau berlangganan.</p>
         <label className="live-search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari channel atau negara..." /></label>
-        <p className="live-free-note"><ShieldCheck size={15}/> Tidak perlu login SMART TV HUB atau akun penyedia untuk memulai siaran publik ini. Ketersediaan tetap mengikuti negara dan pengaturan penyiar.</p>
+        <p className="live-free-note"><ShieldCheck size={15}/> Pemutaran memakai player resmi YouTube. Iklan dan pembatasan negara tetap mengikuti kebijakan penyiar dan YouTube.</p>
       </section>
       <section className="live-grid">
         {visible.map((c) => (
@@ -96,7 +114,7 @@ export default function LiveTVPage() {
         ))}
       </section>
       {visible.length === 0 && <p className="live-empty">Channel tidak ditemukan.</p>}
-      <footer className="live-footer"><ShieldCheck size={15}/> SMART TV HUB menampilkan pemutar resmi dari penyiar melalui YouTube. Jika penyiar menonaktifkan embedding atau siaran dibatasi wilayah, gunakan tautan resmi yang tersedia di pemutar.</footer>
+      <footer className="live-footer"><ShieldCheck size={15}/> Kami hanya menampilkan stream publik dari kanal resmi. CCTV-1 sampai CCTV-17, stasiun lokal, dan channel lain akan ditambahkan setelah player langsungnya dapat diverifikasi tanpa login dan tanpa paket premium.</footer>
 
       {selected && (
         <div className="live-player-overlay" role="dialog" aria-modal="true" aria-label={selected.name}>
@@ -115,7 +133,7 @@ export default function LiveTVPage() {
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
-          <p className="live-player-help">Gunakan tombol layar penuh pada pemutar untuk memenuhi layar. Jika video tidak tersedia, buka siaran resmi melalui ikon di atas.</p>
+          <p className="live-player-help">Tekan ikon fullscreen pada video untuk memenuhi layar. Jika penyiar menonaktifkan embed atau membatasi wilayah, buka siaran resmi melalui ikon di kanan atas.</p>
         </div>
       )}
     </main>
