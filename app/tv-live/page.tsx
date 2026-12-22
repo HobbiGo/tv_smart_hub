@@ -6,17 +6,48 @@ import { ArrowLeft, ExternalLink, Radio, Search, ShieldCheck } from "lucide-reac
 
 type Channel = { name: string; country: string; region: string; language: string; category: string; url: string; note: string };
 
+const chinaCctv = [
+  ["CCTV-1 综合", "Umum", "https://tv.cctv.com/live/cctv1/"],
+  ["CCTV-2 财经", "Ekonomi", "https://tv.cctv.com/live/cctv2/"],
+  ["CCTV-3 综艺", "Hiburan", "https://tv.cctv.com/live/cctv3/"],
+  ["CCTV-4 中文国际", "Internasional", "https://tv.cctv.com/live/cctv4/"],
+  ["CCTV-5 体育", "Olahraga", "https://tv.cctv.com/live/cctv5/"],
+  ["CCTV-5+ 体育赛事", "Olahraga", "https://tv.cctv.com/live/cctv5plus/"],
+  ["CCTV-6 电影", "Film", "https://tv.cctv.com/live/cctv6/"],
+  ["CCTV-7 国防军事", "Pertahanan", "https://tv.cctv.com/live/cctv7/"],
+  ["CCTV-8 电视剧", "Drama", "https://tv.cctv.com/live/cctv8/"],
+  ["CCTV-9 纪录", "Dokumenter", "https://tv.cctv.com/live/cctv9/"],
+  ["CCTV-10 科教", "Pendidikan", "https://tv.cctv.com/live/cctv10/"],
+  ["CCTV-11 戏曲", "Seni tradisional", "https://tv.cctv.com/live/cctv11/"],
+  ["CCTV-12 社会与法", "Sosial & hukum", "https://tv.cctv.com/live/cctv12/"],
+  ["CCTV-13 新闻", "Berita 24 jam", "https://tv.cctv.com/live/cctv13/"],
+  ["CCTV-14 少儿", "Anak", "https://tv.cctv.com/live/cctv14/"],
+  ["CCTV-15 音乐", "Musik", "https://tv.cctv.com/live/cctv15/"],
+  ["CCTV-16 奥林匹克", "Olimpiade", "https://tv.cctv.com/live/cctv16/"],
+  ["CCTV-17 农业农村", "Pertanian", "https://tv.cctv.com/live/cctv17/"]
+] as const;
+
 const channels: Channel[] = [
+  ...chinaCctv.map(([name, category, url]) => ({
+    name, country: "China", region: "Asia", language: "Mandarin",
+    category: category === "Berita 24 jam" ? "News" : `TV Nasional · ${category}`,
+    url, note: "Direktori kanal resmi CCTV. Ketersediaan siaran langsung dapat berbeda menurut wilayah."
+  })),
+  { name: "CCTV-4 Asia", country: "China", region: "Asia", language: "Mandarin", category: "TV Nasional · Internasional", url: "https://tv.cctv.com/live/cctv4/", note: "Edisi internasional CCTV-4; ketersediaan dapat dibatasi wilayah." },
+  { name: "CGTN English", country: "China", region: "Asia", language: "English", category: "News", url: "https://www.cgtn.com/tv", note: "Kanal berita internasional resmi CGTN." },
+  { name: "CGTN Français", country: "China", region: "Asia", language: "French", category: "News", url: "https://francais.cgtn.com/", note: "Portal resmi CGTN bahasa Prancis; live player perlu diperiksa." },
+  { name: "CGTN Español", country: "China", region: "Asia", language: "Spanish", category: "News", url: "https://espanol.cgtn.com/", note: "Portal resmi CGTN bahasa Spanyol; live player perlu diperiksa." },
+  { name: "CGTN العربية", country: "China", region: "Asia", language: "Arabic", category: "News", url: "https://arabic.cgtn.com/", note: "Portal resmi CGTN bahasa Arab; live player perlu diperiksa." },
+  { name: "CGTN Русский", country: "China", region: "Asia", language: "Russian", category: "News", url: "https://russian.cgtn.com/", note: "Portal resmi CGTN bahasa Rusia; live player perlu diperiksa." },
+  { name: "TVRI Nasional", country: "Indonesia", region: "Asia", language: "Indonesia", category: "TV Nasional", url: "https://tvri.go.id/", note: "Portal resmi LPP TVRI; cek ketersediaan siaran live." },
   { name: "TVRI World", country: "Indonesia", region: "Asia", language: "English / Indonesia", category: "Public TV", url: "https://klik.tvri.go.id/detailchannel/TVRI_CH_02", note: "Halaman siaran resmi TVRI." },
-  { name: "CNA", country: "Singapore", region: "Asia", language: "English", category: "News", url: "https://www.channelnewsasia.com/watch", note: "Live streaming 24/7 dari Mediacorp." },
-  { name: "ABC News Live", country: "United States", region: "Americas", language: "English", category: "News", url: "https://abcnews.com/Live", note: "Kanal berita live gratis dari ABC News." },
-  { name: "Sky News", country: "United Kingdom", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@SkyNews/live", note: "Siaran resmi Sky News di YouTube." },
-  { name: "CGTN", country: "China", region: "Asia", language: "English", category: "News", url: "https://www.cgtn.com/tv", note: "Halaman TV resmi CGTN." },
-  { name: "CCTV-13", country: "China", region: "Asia", language: "Mandarin", category: "News", url: "https://tv.cctv.com/live/cctv13/", note: "Halaman live resmi CCTV; akses dapat dibatasi wilayah." },
-  { name: "Al Jazeera English", country: "Qatar", region: "Asia", language: "English", category: "News", url: "https://www.aljazeera.com/video/live/", note: "Siaran live resmi Al Jazeera." },
-  { name: "DW News", country: "Germany", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@dwnews/live", note: "Siaran resmi DW News di YouTube." },
-  { name: "France 24 English", country: "France", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@FRANCE24/live", note: "Siaran resmi France 24 di YouTube." },
-  { name: "NHK WORLD-JAPAN", country: "Japan", region: "Asia", language: "English", category: "Public TV", url: "https://www3.nhk.or.jp/nhkworld/en/live/", note: "Live TV resmi NHK WORLD-JAPAN." }
+  { name: "CNA", country: "Singapore", region: "Asia", language: "English", category: "News", url: "https://www.channelnewsasia.com/watch", note: "Portal siaran resmi Mediacorp." },
+  { name: "NHK WORLD-JAPAN", country: "Japan", region: "Asia", language: "English", category: "Public TV", url: "https://www3.nhk.or.jp/nhkworld/en/live/", note: "Live TV resmi NHK WORLD-JAPAN." },
+  { name: "ABC News Live", country: "United States", region: "Americas", language: "English", category: "News", url: "https://abcnews.com/Live", note: "Halaman live resmi ABC News." },
+  { name: "Sky News", country: "United Kingdom", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@SkyNews/live", note: "Siaran resmi Sky News." },
+  { name: "DW News", country: "Germany", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@dwnews/live", note: "Siaran resmi DW News." },
+  { name: "France 24 English", country: "France", region: "Europe", language: "English", category: "News", url: "https://www.youtube.com/@FRANCE24/live", note: "Siaran resmi France 24." },
+  { name: "Al Jazeera English", country: "Qatar", region: "Asia", language: "English", category: "News", url: "https://www.aljazeera.com/video/live/", note: "Siaran live resmi Al Jazeera." }
 ];
 
 export default function LiveTVPage() {
@@ -36,9 +67,9 @@ export default function LiveTVPage() {
         <span className="live-label"><Radio size={15}/> WORLD LIVE TV</span>
       </header>
       <section className="live-intro">
-        <span className="eyebrow">SALURAN RESMI INTERNASIONAL</span>
+        <span className="eyebrow">TV NASIONAL & BERITA INTERNASIONAL</span>
         <h1>World <em>Live TV</em></h1>
-        <p>Pilih channel dari berbagai negara. Setiap tombol membuka halaman siaran resmi milik penyiar.</p>
+        <p>Jelajahi kanal nasional, berita, dan televisi publik dari berbagai negara. Tombol membuka halaman resmi penyiar; belum semua kanal mendukung pemutaran langsung di dalam aplikasi.</p>
         <label className="live-search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari channel, negara, atau bahasa..." /></label>
         <div className="live-filters">{regions.map((r) => <button key={r} className={region === r ? "selected" : ""} onClick={() => setRegion(r)}>{r === "All" ? "Semua wilayah" : r}</button>)}</div>
       </section>
@@ -55,7 +86,7 @@ export default function LiveTVPage() {
         ))}
       </section>
       {visible.length === 0 && <p className="live-empty">Channel tidak ditemukan.</p>}
-      <footer className="live-footer"><ShieldCheck size={15}/> SMART TV HUB hanya menautkan siaran yang dipublikasikan oleh penyiar atau kanal resminya. Ketersediaan dapat berubah dan sebagian channel membatasi wilayah.</footer>
+      <footer className="live-footer"><ShieldCheck size={15}/> SMART TV HUB hanya mencantumkan portal resmi penyiar. Hak siar, geoblocking, dan ketersediaan live player mengikuti ketentuan masing-masing penyiar.</footer>
     </main>
   );
 }
