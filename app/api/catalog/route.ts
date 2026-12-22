@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabaseRequest } from '@/lib/server';
+import { supabaseRequest } from '../../../lib/server';
 export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
