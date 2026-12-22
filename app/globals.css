@@ -35,3 +35,6 @@
 .live-footer{display:flex;align-items:flex-start;gap:9px;padding:25px 7%;border-top:1px solid #ffffff16;color:#8f9db1;font-size:11px;line-height:1.7}
 @media(max-width:850px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:5%;padding-right:5%}.live-intro{padding-left:5%;padding-right:5%}}
 @media(max-width:520px){.live-header{height:65px;padding:0 4%}.live-back{font-size:0}.live-back svg{width:20px;height:20px}.live-label{font-size:9px}.live-grid{grid-template-columns:1fr}.live-intro{padding-top:45px}.live-card{padding:17px}}
+
+/* Make navigation links visually consistent and clearly tappable */
+.bar nav a{display:inline-flex;align-items:center;color:#aeb9ca;text-decoration:none;font-size:14px;padding:8px 0}.bar nav a:hover{color:#fff}.mobilemenu a{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;color:#fff;background:#e5484d;padding:8px 13px;border-radius:20px;font-size:12px}.chip-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:#e5484d;border:1px solid #e5484d;color:white;padding:9px 16px;border-radius:30px;font-size:13px;font-weight:700}
