@@ -38,5 +38,13 @@ export async function supabaseRequest(path: string, init: RequestInit = {}) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY.');
-  return fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/' + path, { ...init, headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', ...(init.headers || {}) }, cache: 'no-store' });
+  // New Supabase sb_secret_* keys are API keys, not JWTs. Send them via apikey only;
+  // retain Authorization: Bearer for legacy service_role JWT keys.
+  const headers: Record<string, string> = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    ...(init.headers as Record<string, string> || {}),
+  };
+  if (!key.startsWith('sb_secret_')) headers.Authorization = 'Bearer ' + key;
+  return fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/' + path, { ...init, headers, cache: 'no-store' });
 }
