@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin, supabaseRequest } from '@/lib/server';
+import { requireAdmin, supabaseRequest } from '../../../../lib/server';
 export const dynamic = 'force-dynamic';
 const allowed = ['title','description','category','poster_url','playback_url','content_type','year','is_featured','is_published'];
 function clean(input: Record<string, unknown>) { const output: Record<string, unknown> = {}; for (const key of allowed) if (key in input) output[key] = input[key]; return output; }
