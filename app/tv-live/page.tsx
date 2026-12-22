@@ -277,7 +277,7 @@ export default function LiveTVPage() {
         ))}
       </section>
       {visible.length === 0 && <p className="live-empty">Channel tidak ditemukan.</p>}
-      <footer className="live-footer"><ShieldCheck size={15}/> Kami hanya menampilkan stream publik dari kanal resmi. CCTV-1 sampai CCTV-17, stasiun lokal, dan channel lain akan ditambahkan setelah player langsungnya dapat diverifikasi tanpa login dan tanpa paket premium.</footer>
+      <footer className="live-footer"><ShieldCheck size={15}/> Kami menautkan siaran dari kanal resmi. CCTV-1 sampai CCTV-17 kini tersedia; beberapa player CCTV dapat membatasi wilayah atau menolak pemutaran di dalam aplikasi. Jika layar player kosong, gunakan ikon tautan resmi di kanan atas.</footer>
 
       {selected && (
         <div className="live-player-overlay" role="dialog" aria-modal="true" aria-label={selected.name}>
