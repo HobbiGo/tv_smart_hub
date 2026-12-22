@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminSession, validAdminPassword } from '@/lib/server';
+import { createAdminSession, validAdminPassword } from '../../../../lib/server';
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}));
   if (!validAdminPassword(String(body.password || ''))) return NextResponse.json({ error: 'Password tidak sesuai.' }, { status: 401 });
