@@ -30,16 +30,14 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Umum & hiburan",
-    playerUrl: "https://tv.cctv.com/live/cctv1/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv1/index.shtml",
-    note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
+    note: "Tautan siaran resmi CCTV. Pemutaran langsung mengikuti dukungan browser dan kebijakan wilayah CCTV; buka situs resmi jika player tertanam tidak tersedia."
   },
   {
     name: "CCTV-2 财经",
     country: "China",
     language: "Mandarin",
     category: "Bisnis & ekonomi",
-    playerUrl: "https://tv.cctv.com/live/cctv2/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv2/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -48,7 +46,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Variety & hiburan",
-    playerUrl: "https://tv.cctv.com/live/cctv3/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv3/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -57,7 +54,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Berita & program Mandarin internasional",
-    playerUrl: "https://tv.cctv.com/live/cctv4/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv4/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -66,7 +62,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Olahraga",
-    playerUrl: "https://tv.cctv.com/live/cctv5/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv5/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -75,7 +70,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Pertandingan olahraga",
-    playerUrl: "https://tv.cctv.com/live/cctv5plus/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv5plus/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -84,7 +78,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Film",
-    playerUrl: "https://tv.cctv.com/live/cctv6/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv6/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -93,7 +86,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Dokumenter & pertahanan",
-    playerUrl: "https://tv.cctv.com/live/cctv7/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv7/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -102,7 +94,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Serial drama",
-    playerUrl: "https://tv.cctv.com/live/cctv8/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv8/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -111,7 +102,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Dokumenter",
-    playerUrl: "https://tv.cctv.com/live/cctv9/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv9/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -120,7 +110,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Sains & edukasi",
-    playerUrl: "https://tv.cctv.com/live/cctv10/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv10/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -129,7 +118,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Opera & seni tradisional",
-    playerUrl: "https://tv.cctv.com/live/cctv11/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv11/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -138,7 +126,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Sosial & hukum",
-    playerUrl: "https://tv.cctv.com/live/cctv12/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv12/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -147,7 +134,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Berita 24 jam",
-    playerUrl: "https://tv.cctv.com/live/cctv13/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv13/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -156,7 +142,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Program anak",
-    playerUrl: "https://tv.cctv.com/live/cctv14/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv14/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -165,7 +150,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Musik",
-    playerUrl: "https://tv.cctv.com/live/cctv15/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv15/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -174,7 +158,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Olimpiade & olahraga",
-    playerUrl: "https://tv.cctv.com/live/cctv16/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv16/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -183,7 +166,6 @@ const channels: Channel[] = [
     country: "China",
     language: "Mandarin",
     category: "Pertanian & pedesaan",
-    playerUrl: "https://tv.cctv.com/live/cctv17/index.shtml",
     officialUrl: "https://tv.cctv.com/live/cctv17/index.shtml",
     note: "Player siaran resmi CCTV. Ketersediaan dapat mengikuti wilayah dan kebijakan pemutaran CCTV."
   },
@@ -309,7 +291,7 @@ export default function LiveTVPage() {
       <section className="live-intro">
         <span className="eyebrow">SIARAN PUBLIK RESMI · TANPA AKUN</span>
         <h1>World <em>Live TV</em></h1>
-        <p>Channel yang ditampilkan di sini dipilih karena memiliki siaran langsung publik pada kanal resmi. Klik satu channel untuk menonton langsung di pemutar SMART TV HUB, tanpa membuat akun SMART TV HUB atau berlangganan.</p>
+        <p>Channel yang ditampilkan di sini dipilih karena memiliki siaran langsung publik pada kanal resmi. Klik channel untuk membuka pemutar yang didukung. Jika penyiar membatasi pemutaran di dalam aplikasi, tersedia tautan langsung ke siaran resmi tanpa perlu akun SMART TV HUB.</p>
         <label className="live-search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari channel atau negara..." /></label>
         <p className="live-free-note"><ShieldCheck size={15}/> Pemutaran memakai player resmi YouTube. Iklan dan pembatasan negara tetap mengikuti kebijakan penyiar dan YouTube.</p>
       </section>
@@ -326,7 +308,7 @@ export default function LiveTVPage() {
         ))}
       </section>
       {visible.length === 0 && <p className="live-empty">Channel tidak ditemukan.</p>}
-      <footer className="live-footer"><ShieldCheck size={15}/> Kami menautkan siaran dari kanal resmi. CCTV-1 sampai CCTV-17 kini tersedia; beberapa player CCTV dapat membatasi wilayah atau menolak pemutaran di dalam aplikasi. Jika layar player kosong, gunakan ikon tautan resmi di kanan atas.</footer>
+      <footer className="live-footer"><ShieldCheck size={15}/> Kami menautkan siaran dari kanal resmi. CCTV-1 sampai CCTV-17 tetap tersedia sebagai daftar channel. Situs CCTV dapat membatasi wilayah dan pemutaran tertanam; gunakan tombol Buka siaran resmi untuk menonton melalui situs penyiar.</footer>
 
       {selected && (
         <div className="live-player-overlay" role="dialog" aria-modal="true" aria-label={selected.name}>
