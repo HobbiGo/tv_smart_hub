@@ -12,6 +12,9 @@ create table if not exists public.media_items (
   is_featured boolean not null default false,
   is_published boolean not null default false,
   rights_reference text not null default '',
+  origin_country text not null default '',
+  subtitle_language text not null default '',
+  subtitle_url text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
