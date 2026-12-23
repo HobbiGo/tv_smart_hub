@@ -21,9 +21,8 @@ const channels: Channel[] = [
     country: "China",
     language: "English",
     category: "Berita China & Dunia",
-    channelId: "UCgrNz-aDmcr2uuto8_DL2jg",
     officialUrl: "https://www.youtube.com/@cgtn/live",
-    note: "Kanal internasional resmi China Media Group. Siaran langsung publik terdeteksi di kanal resmi."
+    note: "Kanal internasional resmi China Media Group. Dibuka langsung melalui halaman LIVE resmi CGTN agar YouTube memilih siaran aktif; tidak memakai embed live_stream yang pada perangkat ini menampilkan video tidak tersedia."
   },
   {
     name: "CCTV-1 综合",
