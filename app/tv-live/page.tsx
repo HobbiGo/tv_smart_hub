@@ -241,6 +241,55 @@ const channels: Channel[] = [
     officialUrl: "https://www.youtube.com/@aljazeeraenglish/live",
     note: "Siaran langsung resmi Al Jazeera English."
   }
+  ,
+  {
+    name: "RTHK 香港電台",
+    country: "Hong Kong",
+    language: "Cantonese / Chinese",
+    category: "Berita & televisi publik",
+    officialUrl: "https://www.youtube.com/@RTHK/live",
+    note: "Kanal resmi penyiar publik Hong Kong. Jika siaran langsung tidak tersedia di YouTube, buka kanal resmi RTHK."
+  },
+  {
+    name: "ABC News Australia Live",
+    country: "Australia",
+    language: "English",
+    category: "Berita 24 jam",
+    officialUrl: "https://www.youtube.com/@abcnewsaustralia/live",
+    note: "Kanal resmi ABC Australia. Jadwal dan ketersediaan live mengikuti penyiar."
+  },
+  {
+    name: "BERNAMA TV Live",
+    country: "Malaysia",
+    language: "Malay / English",
+    category: "Berita nasional",
+    officialUrl: "https://www.youtube.com/@bernamatv/live",
+    note: "Siaran berita dari kantor berita nasional Malaysia melalui kanal resmi BERNAMA TV."
+  },
+  {
+    name: "Arirang TV Live",
+    country: "South Korea",
+    language: "English / Korean",
+    category: "Berita & budaya Korea",
+    officialUrl: "https://www.youtube.com/@ArirangCoKr/live",
+    note: "Penyiar internasional resmi Korea Selatan. Ketersediaan live dapat mengikuti jadwal kanal."
+  },
+  {
+    name: "FRANCE 24 English Live",
+    country: "France",
+    language: "English",
+    category: "Berita internasional",
+    officialUrl: "https://www.youtube.com/@FRANCE24English/live",
+    note: "Kanal berita internasional resmi France 24. Jadwal siaran langsung mengikuti kanal."
+  },
+  {
+    name: "Sky News Live",
+    country: "United Kingdom",
+    language: "English",
+    category: "Berita 24 jam",
+    officialUrl: "https://www.youtube.com/@SkyNews/live",
+    note: "Kanal berita resmi Sky News. Jika live tidak dapat diputar di aplikasi, buka siaran melalui kanal resmi."
+  }
 ];
 
 export default function LiveTVPage() {
@@ -286,17 +335,28 @@ export default function LiveTVPage() {
             <strong>{selected.name}</strong>
             <a href={selected.officialUrl} target="_blank" rel="noopener noreferrer" aria-label="Buka siaran resmi"><ExternalLink size={19}/></a>
           </div>
-          <div className="live-player-frame">
-            <iframe
-              key={selected.channelId}
-              src={selected.playerUrl ?? `https://www.youtube-nocookie.com/embed/live_stream?channel=${selected.channelId}&autoplay=1&playsinline=1&rel=0`}
-              title={selected.name}
-              allow="autoplay; encrypted-media; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-          <p className="live-player-help">Tekan ikon fullscreen pada video untuk memenuhi layar. Jika player resmi tidak dapat ditampilkan di dalam aplikasi atau membatasi wilayah, buka siaran resmi melalui ikon di kanan atas.</p>
+          {selected.playerUrl || selected.channelId ? (
+            <div className="live-player-frame">
+              <iframe
+                key={selected.channelId ?? selected.name}
+                src={selected.playerUrl ?? `https://www.youtube-nocookie.com/embed/live_stream?channel=${selected.channelId}&autoplay=1&playsinline=1&rel=0`}
+                title={selected.name}
+                allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          ) : (
+            <div className="live-player-frame live-player-fallback">
+              <div>
+                <Radio size={34}/>
+                <h2>Siarkan melalui player resmi</h2>
+                <p>Channel ini terdaftar dari sumber resmi, tetapi belum menyediakan alamat embed yang stabil. Buka kanal penyiar untuk menonton live yang sedang tersedia.</p>
+                <a href={selected.officialUrl} target="_blank" rel="noopener noreferrer">Buka siaran resmi <ExternalLink size={16}/></a>
+              </div>
+            </div>
+          )}
+          <p className="live-player-help">Untuk channel yang mendukung embed, tekan ikon fullscreen pada video. Channel yang membatasi embed atau wilayah akan diarahkan ke player resmi penyiar.</p>
         </div>
       )}
     </main>
