@@ -303,12 +303,16 @@ export default function LiveTVPage() {
             <h2>{c.name}</h2>
             <p className="live-meta">{c.category} · {c.language}</p>
             <p className="live-note">{c.note}</p>
-            <button className="live-watch" onClick={() => setSelected(c)}>▶ Tonton sekarang</button>
+            {c.playerUrl || c.channelId ? (
+              <button className="live-watch" onClick={() => setSelected(c)}>▶ Tonton sekarang</button>
+            ) : (
+              <a className="live-watch" href={c.officialUrl} target="_blank" rel="noopener noreferrer">▶ Tonton di situs resmi <ExternalLink size={15}/></a>
+            )}
           </article>
         ))}
       </section>
       {visible.length === 0 && <p className="live-empty">Channel tidak ditemukan.</p>}
-      <footer className="live-footer"><ShieldCheck size={15}/> Kami menautkan siaran dari kanal resmi. CCTV-1 sampai CCTV-17 tetap tersedia sebagai daftar channel. Situs CCTV dapat membatasi wilayah dan pemutaran tertanam; gunakan tombol Buka siaran resmi untuk menonton melalui situs penyiar.</footer>
+      <footer className="live-footer"><ShieldCheck size={15}/> Kami menautkan siaran dari kanal resmi. Channel yang mendukung pemutar tertanam dapat ditonton di sini. CCTV-1 sampai CCTV-17 dibuka langsung melalui situs resmi CCTV karena pemutar tertanamnya tidak tersedia secara stabil; ketersediaan siaran mengikuti wilayah dan kebijakan penyiar.</footer>
 
       {selected && (
         <div className="live-player-overlay" role="dialog" aria-modal="true" aria-label={selected.name}>
@@ -338,7 +342,7 @@ export default function LiveTVPage() {
               </div>
             </div>
           )}
-          <p className="live-player-help">Untuk channel yang mendukung embed, tekan ikon fullscreen pada video. Channel yang membatasi embed atau wilayah akan diarahkan ke player resmi penyiar.</p>
+          <p className="live-player-help">Untuk channel yang mendukung embed, tekan ikon fullscreen pada video. Untuk channel tanpa embed, tombol pada katalog membuka situs resmi penyiar di tab baru. Ketersediaan siaran tetap mengikuti wilayah dan kebijakan penyiar.</p>
         </div>
       )}
     </main>
